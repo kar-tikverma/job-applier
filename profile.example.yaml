@@ -1,0 +1,67 @@
+# Copy to profile.yaml and fill in. This is the ONLY source of facts the agent may use.
+first_name: Jane
+last_name: Doe
+email: jane@example.com
+phone: "+91 90000 00000"
+location: Pune, India
+address_line1: "12 Example Street"
+address_line2: "Example Area"
+city: Pune
+state: Maharashtra
+postal_code: "411001"
+linkedin: https://www.linkedin.com/in/janedoe
+github: https://github.com/janedoe
+website: ""
+resume_path: data/resume.pdf          # PDF uploaded to applications
+
+work_authorization: "Authorized to work in India; will require sponsorship elsewhere"
+notice_period: "30 days"
+current_company: Example Corp
+years_experience: 5
+salary_expectation: ""                # leave blank to skip salary questions
+salary_floor_inr: 650000              # used only when a salary field is mandatory
+bengaluru_salary_floor_inr: 800000    # used only for Bengaluru/Bangalore jobs
+
+summary: |
+  Backend engineer with 5 years of experience building Python services...
+
+# Paste your real experience here (plain text/markdown). Tailoring and
+# answers are generated ONLY from this text.
+experience: |
+  ## Example Corp - Software Engineer (2021-present)
+  - Built X that did Y, improving Z by N%
+  - ...
+
+skills: [Python, SQL, AWS, Docker]
+
+# Search preferences are separate from current skills. The agent may use
+# learning_targets to find suitable growth roles, but will never claim them.
+target_roles:
+  - Software Development Engineer
+  - Backend Software Engineer
+  - Core Java Developer
+  - Automation Engineer
+  - SDET
+  - DevOps Engineer
+  - Platform Engineer
+avoid_roles: [Frontend Engineer, UI Engineer, Full Stack Engineer, Mobile Engineer]
+learning_targets: [AWS or other cloud, Docker, Kubernetes]
+avoid_technologies: [Spring Boot]
+
+# Voluntary self-identification. Filled automatically; blank = left for you.
+# Use "decline" to pick the "prefer not to say" option. Never guessed by the LLM.
+demographics:
+  race: ""
+  hispanic_latino: ""       # no | yes | decline
+  gender: ""                # male | female | non-binary | decline
+  veteran_status: ""        # not a veteran | veteran | decline
+  disability_status: ""     # no | yes | decline
+  pronouns: ""
+  sexual_orientation: ""
+  transgender: ""
+
+# Answers to common screening questions (used before falling back to the LLM)
+canned_answers:
+  "Are you legally authorized to work": "Yes"
+  "Will you now or in the future require sponsorship": "No"
+  "How did you hear about us": "Company careers page"

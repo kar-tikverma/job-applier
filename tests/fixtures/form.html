@@ -1,0 +1,86 @@
+<!doctype html>
+<html><body>
+<form id="application-form" onsubmit="document.title='SUBMITTED'; return false;">
+  <label for="fn">First Name *</label><input id="fn" name="fn" required>
+  <label for="ln">Last Name *</label><input id="ln" name="ln" required>
+  <label for="em">Email *</label><input id="em" name="em" type="email" required>
+  <label for="ph">Phone *</label><input id="ph" name="ph" required>
+  <label for="a1">Address Line 1</label><input id="a1" name="a1">
+  <label for="a2">Address Line 2</label><input id="a2" name="a2">
+  <label for="ci">City</label><input id="ci" name="ci">
+  <label for="st">State</label><input id="st" name="st">
+  <label for="pc">Postal Code</label><input id="pc" name="pc">
+  <label for="li">LinkedIn Profile *</label><input id="li" name="li" required>
+  <label for="gh">GitHub URL</label><input id="gh" name="gh">
+  <label for="rs">Resume/CV *</label><input id="rs" name="rs" type="file" required>
+  <label for="cl">Cover Letter</label><textarea id="cl" name="cl"></textarea>
+  <label for="op">Why are you interested in this opportunity?</label><textarea id="op" name="op"></textarea>
+  <label for="why1">Why do you want to work at this company?</label><input id="why1" name="why1">
+  <label for="cl2">Attach</label><input type="file" id="cover_letter" required>
+  <label for="np">Please state your notice period *</label><input id="np" name="np" required>
+  <label for="sal">Expected salary (optional)</label><input id="sal" name="sal">
+  <label for="sal2">Expected CTC *</label><input id="sal2" name="sal2" required>
+  <label for="cc">What is your current CTC? *</label><input id="cc" name="cc" required>
+  <label for="ye">What is your total years of work experience? *</label><input id="ye" name="ye" required>
+  <label for="jv">How many years of experience do you have with Java? *</label><input id="jv" name="jv" required>
+
+  <label for="gd">Gender</label>
+  <select id="gd" name="gd"><option value="">Select</option><option>Female</option><option>Male</option>
+    <option>Decline to self identify</option></select>
+  <label for="rc">Race</label>
+  <select id="rc" name="rc"><option value="">Select</option><option>White</option>
+    <option>Asian (Not Hispanic or Latino)</option><option>Two or More Races</option></select>
+  <label for="vt">Veteran Status</label>
+  <select id="vt" name="vt"><option value="">Select</option>
+    <option>I identify as one or more of the classifications of protected veteran</option>
+    <option>I am not a protected veteran</option><option>I don't wish to answer</option></select>
+  <label for="ds">Disability Status</label>
+  <select id="ds" name="ds"><option value="">Select</option>
+    <option>Yes, I have a disability, or have had one in the past</option>
+    <option>No, I do not have a disability and have not had one in the past</option>
+    <option>I do not want to answer</option></select>
+  <label for="pn">Pronouns</label><input id="pn" name="pn">
+
+  <fieldset>
+    <legend>Are you Hispanic/Latino?</legend>
+    <label><input type="radio" name="hl" value="y"> Yes</label>
+    <label><input type="radio" name="hl" value="n"> No</label>
+  </fieldset>
+  <fieldset>
+    <legend>Are you legally authorized to work in India?</legend>
+    <label><input type="radio" name="wa" value="y"> Yes</label>
+    <label><input type="radio" name="wa" value="n"> No</label>
+  </fieldset>
+  <fieldset>
+    <legend>Will you now or in the future require sponsorship?</legend>
+    <label><input type="radio" name="sp" value="y"> Yes</label>
+    <label><input type="radio" name="sp" value="n"> No</label>
+  </fieldset>
+
+  <!-- Lever-style: question text lives in .application-label, options are plain li > label -->
+  <ul><li class="application-question"><div>
+    <div class="application-label">As part of our commitment, please tell us your gender &#10033;</div>
+    <div class="application-field"><ul>
+      <li><label><input type="radio" name="lg" value="Male"><span>Male</span></label></li>
+      <li><label><input type="radio" name="lg" value="Female"><span>Female</span></label></li>
+      <li><label><input type="radio" name="lg" value="Prefer not to disclose"><span>Prefer not to disclose</span></label></li>
+    </ul></div></div></li></ul>
+
+  <!-- Ashby-style Yes/No buttons -->
+  <div class="ashby-application-form-field-entry">
+    <label class="_heading_x _required_x">Will you now or in the future require sponsorship?</label>
+    <div class="_container_x _yesno_x">
+      <button type="button" onclick="this.parentElement.dataset.v=this.innerText">Yes</button>
+      <button type="button" onclick="this.parentElement.dataset.v=this.innerText">No</button>
+    </div>
+  </div>
+
+  <!-- Greenhouse-style: label just says 'Attach'; only id tells it's the cover letter / resume -->
+  <label for="resume2">Attach</label><input type="file" id="resume2">
+  <!-- react-select style invisible helper input must be ignored -->
+  <input tabindex="-1" style="opacity:0;position:absolute" name="helper" required>
+
+  <label><input type="checkbox" name="consent"> I agree to the privacy policy</label>
+  <button type="submit">Submit Application</button>
+</form>
+</body></html>

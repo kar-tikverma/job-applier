@@ -1,0 +1,49 @@
+# Copy to config.yaml.
+
+# Company board slugs per ATS. Find them in careers URLs:
+#   greenhouse: boards.greenhouse.io/<slug>   or job-boards.greenhouse.io/<slug>
+#   lever:      jobs.lever.co/<slug>
+#   ashby:      jobs.ashbyhq.com/<slug>
+companies:
+  greenhouse: [airbnb, stripe]
+  lever: [palantir]
+  ashby: [openai, ramp]
+
+safety:
+  auto_submit: false           # nothing auto-submits; you always click Submit
+  # Built-in, always protected: Google, Amazon/AWS, Microsoft/LinkedIn, Meta/Facebook,
+  # Apple, Netflix, BlackRock. Add more company names here (this can only add).
+  protected_companies: []
+
+filters:
+  title_include: [sde, "software engineer", "software development engineer", "java developer", "java engineer", backend, automation, sdet, devops, platform, "site reliability", "build engineer", "release engineer"]
+  title_exclude: [intern, director, "vp ", manager, staff, principal, frontend, "front-end", "full stack", "fullstack", react, angular, ios, android, mobile, "ui/ux"]
+  india_only: true             # location must name India or an Indian city; plain "Remote" is excluded
+  location_include: []         # optional extra narrowing (e.g. [pune, bangalore]); empty = any Indian city
+
+# These preferences affect LLM scoring after discovery. Learning targets are
+# never presented as existing skills or used to fabricate application answers.
+role_preferences:
+  preferred_roles:
+    - Software Development Engineer (SDE)
+    - Backend Java Developer (Core Java; not Spring Boot)
+    - Backend Software Engineer
+    - Automation Engineer
+    - SDET / Test Automation Engineer
+    - DevOps Engineer
+    - Platform Engineer
+  acceptable_roles:
+    - Junior Software Engineer
+    - Build and Release Engineer
+    - Site Reliability Engineer
+  excluded_roles:
+    - Frontend Engineer
+    - UI Engineer
+    - Full Stack Engineer
+    - Mobile Engineer
+  avoid_technologies: [Spring Boot]
+  learning_targets: [AWS or other cloud, Docker, Kubernetes]
+
+scoring:
+  min_score: 70          # 0-100; jobs below this are skipped
+  daily_cap: 20          # max jobs queued for application per run

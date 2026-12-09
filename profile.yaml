@@ -1,0 +1,115 @@
+first_name: Kartik
+last_name: Verma
+email: verma.kartik067@gmail.com
+phone: "8968630425"
+location: "Gurugram, Haryana, India"
+address_line1: "H-103, Umang Winter Hills"
+address_line2: "Sector 77"
+city: "Gurugram"
+state: "Haryana"
+postal_code: "122004"
+linkedin: ""
+github: ""
+website: ""
+resume_path: data/resume.pdf
+
+work_authorization: "Citizen of India; authorized to work in India. No visa sponsorship required."
+notice_period: "0 days"
+current_company: Amdocs
+years_experience: 1
+salary_expectation: ""
+salary_floor_inr: 650000
+bengaluru_salary_floor_inr: 800000
+
+summary: |
+  Software engineer experienced in automation development, deployment orchestration
+  and API testing. Designed and built automation solutions using Core Java, Bash,
+  Groovy and Jenkins, with a strong foundation in data structures, algorithms and
+  object-oriented programming.
+
+experience: |
+  ## Amdocs - Functional Test Engineer (Aug 2025 - Present)
+  - Built Jenkins-based Java, Bash and SoapUI sanity automation for 119 test cases
+    across production, non-production and local environments.
+  - Reduced execution time from 4 hours to 50 minutes (~79% reduction), enabling
+    unattended runs.
+  - Developed Groovy validation scripts in SoapUI to detect regressions in features
+    delivered in previous sprints.
+  - Developed Core Java utilities for log analysis, exception extraction and
+    HTML/Excel reporting using Apache POI.
+  - Architected a web application with Cursor-assisted development, orchestrating
+    five Jenkins stages: code deployment, hotfixes, server bounce, Solr indexing
+    and sanity, with an HTML report for local/non-production environments.
+  - Performed API testing and SQL validation for telecom order-management workflows.
+
+  ## Academic Research - Guru Nanak Dev University (Jul 2023 - Oct 2023)
+  - Co-authored a research paper on an image encryption algorithm using Python,
+    OpenCV and NumPy.
+  - Implemented chaos-based encryption and corresponding decryption logic.
+  - Evaluated encryption strength using statistical analysis techniques.
+
+  ## Leadership
+  - Technical Interviewer, Acuity 5.0 (Feb 2025): conducted technical interviews
+    focused on DSA and other technical skills and provided structured feedback.
+  - Technical Lead, GNDU (Jan 2024 - Jun 2024): organized biweekly DSA contests
+    and led post-contest solution discussions.
+
+skills:
+  - Java
+  - Core Java
+  - OOP
+  - Collections
+  - Multithreading
+  - Synchronization
+  - C++
+  - Python
+  - Groovy
+  - SQL
+  - Bash
+  - Jenkins
+  - Git
+  - Linux/Unix
+  - SoapUI
+  - REST APIs
+  - Apache POI
+  - MySQL
+  - MongoDB
+  - Data Structures and Algorithms
+
+target_roles:
+  - Software Development Engineer
+  - Backend Software Engineer
+  - Core Java Developer
+  - Automation Engineer
+  - SDET
+  - DevOps Engineer
+  - Platform Engineer
+avoid_roles: [Frontend Engineer, UI Engineer, Full Stack Engineer, Mobile Engineer]
+learning_targets: [AWS or other cloud, Docker, Kubernetes]
+avoid_technologies: [Spring Boot]
+
+# Voluntary self-identification. Filled automatically; blank = left for you.
+# Allowed values: see jobapplier/config.py (Demographics). Use "decline" to prefer not to say.
+demographics:
+  race: "Asian"
+  hispanic_latino: "no"
+  gender: "male"
+  veteran_status: "not a veteran"
+  disability_status: "no"
+  pronouns: ""
+  sexual_orientation: ""
+  transgender: ""
+
+canned_answers:
+  "How did you hear about us": "Company careers page"
+  "how did you get to know": "Company careers page"
+  "where did you hear": "Company careers page"
+  "authorized to work": "Yes"
+  "legally authorized": "Yes"
+  "eligible to work": "Yes"
+  "require sponsorship": "No"
+  "require visa": "No"
+  "need sponsorship": "No"
+  "willing to relocate": "Yes"
+  "open to relocation": "Yes"
+  "open to relocat": "Yes"
