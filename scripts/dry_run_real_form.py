@@ -1,7 +1,7 @@
 """Fill a REAL application form headlessly (never submits) and report what happened.
 
 Usage: python scripts/dry_run_real_form.py <greenhouse|lever|ashby> <company-slug> [job-index]
-The LLM is stubbed, so no OpenAI key is needed and free-text questions are left blank.
+The LLM is stubbed, so no OpenAI API key is needed and free-text questions are left blank.
 A screenshot is saved to data/dry_run_<ats>.png.
 """
 from __future__ import annotations

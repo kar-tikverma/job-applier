@@ -3,29 +3,20 @@ from __future__ import annotations
 
 import json
 import os
+from time import monotonic, sleep
 
-from openai import OpenAI
+import httpx
 
-from .config import Profile, RolePreferences, openai_model
+from .config import DEFAULT_OPENAI_MODEL, Profile, RolePreferences, openai_model
 
-_client: OpenAI | None = None
+OPENAI_CHAT_URL = "https://api.openai.com/v1/chat/completions"
+_last_request_started: float | None = None
 
 GROUNDING = (
     "You help a real job seeker apply for jobs. Use ONLY facts from the candidate profile provided. "
     "Never invent employers, titles, degrees, skills, numbers or dates. If the profile does not "
     "contain the answer, say so (or return null) instead of guessing."
 )
-
-
-def client() -> OpenAI:
-    global _client
-    if _client is None:
-        if not os.getenv("OPENAI_API_KEY"):
-            raise SystemExit(
-                "OPENAI_API_KEY is not set. Copy .env.example to .env and put your key in it."
-            )
-        _client = OpenAI()
-    return _client
 
 
 def _profile_text(p: Profile) -> str:
@@ -55,14 +46,54 @@ def _preferences_text(p: Profile, preferences: RolePreferences | None, india_onl
     )
 
 
+def _pace_requests() -> None:
+    global _last_request_started
+
+    try:
+        requests_per_minute = int(os.getenv("OPENAI_REQUESTS_PER_MINUTE", "10"))
+    except ValueError:
+        requests_per_minute = 0
+    if requests_per_minute <= 0:
+        raise SystemExit("OPENAI_REQUESTS_PER_MINUTE must be a positive whole number.")
+
+    if _last_request_started is not None:
+        # Keep a small margin around the provider's rolling window.
+        interval = 60 / requests_per_minute + 0.1
+        delay = _last_request_started + interval - monotonic()
+        if delay > 0:
+            sleep(delay)
+    _last_request_started = monotonic()
+
+
 def _chat_json(system: str, user: str) -> dict:
-    # Reasoning models such as GPT-6.2 Sol reject custom sampling settings.
-    r = client().chat.completions.create(
-        model=openai_model(),
-        response_format={"type": "json_object"},
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+    key = os.getenv("OPENAI_API_KEY", "").strip()
+    if not key:
+        raise SystemExit("OPENAI_API_KEY is not set. Add a key from https://platform.openai.com/api-keys to .env.")
+
+    model = openai_model()
+    payload = {
+        "model": model,
+        "response_format": {"type": "json_object"},
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+    }
+    if model == DEFAULT_OPENAI_MODEL:
+        payload["reasoning_effort"] = "none"
+
+    _pace_requests()
+    response = httpx.post(
+        OPENAI_CHAT_URL, headers={"Authorization": f"Bearer {key}"}, json=payload, timeout=30
     )
-    return json.loads(r.choices[0].message.content or "{}")
+    if response.status_code == 429:
+        raise RuntimeError("OpenAI API rate limit or quota reached. Check API billing and project limits before retrying.")
+    response.raise_for_status()
+    try:
+        content = response.json()["choices"][0]["message"]["content"]
+        result = json.loads(content)
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError("OpenAI returned an invalid completion.") from exc
+    if not isinstance(result, dict):
+        raise RuntimeError("OpenAI returned a JSON value instead of an object.")
+    return result
 
 
 def score_job(

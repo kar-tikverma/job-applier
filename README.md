@@ -16,8 +16,17 @@ python -m venv .venv
 pip install -r requirements.txt
 playwright install chromium
 
-copy .env.example .env          # then put your OPENAI_API_KEY in .env
+copy .env.example .env          # for a fresh setup
 ```
+
+Create an [OpenAI API key](https://platform.openai.com/api-keys) and set
+`OPENAI_API_KEY` in `.env`. Existing setups can add the key to their current `.env`.
+Scoring and model-assisted form answers send relevant profile text and job
+details to OpenAI. The default model is [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna).
+Set up [API billing](https://platform.openai.com/settings/organization/billing/overview)
+before scoring. API usage is billed separately from ChatGPT subscriptions.
+The agent paces model calls to 10 requests per minute in each process by default.
+Set OPENAI_REQUESTS_PER_MINUTE in .env to match your API project's limit.
 
 You also need these files (they are not in git; copy them from the first laptop if missing):
 `profile.yaml`, `config.yaml`, `data\resume.pdf` and optionally `data\jobs.db` (history).
@@ -81,8 +90,9 @@ claim them.
 
 ## Troubleshooting
 
-- `OPENAI_API_KEY is not set`: create `.env` from `.env.example`.
-- Model errors: change `OPENAI_MODEL` in `.env` to a model your key can use.
+- Missing OpenAI key: add `OPENAI_API_KEY` to `.env`.
+- Model errors: set `OPENAI_MODEL` to an API model with JSON mode that your project can access.
+- OpenAI quota or rate limit: check API billing and project limits before retrying. Unscored jobs can be retried.
 - SSL certificate errors on a corporate network: handled via the Windows certificate store
   (`truststore`); nothing to do on a normal home network.
 - A form field filled wrongly: fix it in the browser before submitting, and tell the developer

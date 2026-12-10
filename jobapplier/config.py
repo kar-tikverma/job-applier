@@ -130,5 +130,8 @@ def load_profile() -> Profile:
     return Profile(**_load_yaml("profile.yaml"))
 
 
+DEFAULT_OPENAI_MODEL = "gpt-6-luna"
+
+
 def openai_model() -> str:
-    return os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+    return os.getenv("OPENAI_MODEL", "").strip() or DEFAULT_OPENAI_MODEL
