@@ -37,7 +37,7 @@ def _profile_text(p: Profile) -> str:
     )
 
 
-def _preferences_text(p: Profile, preferences: RolePreferences | None = None) -> str:
+def _preferences_text(p: Profile, preferences: RolePreferences | None, india_only: bool) -> str:
     preferred = p.target_roles or (preferences.preferred_roles if preferences else [])
     acceptable = preferences.acceptable_roles if preferences else []
     excluded = p.avoid_roles or (preferences.excluded_roles if preferences else [])
@@ -50,16 +50,17 @@ def _preferences_text(p: Profile, preferences: RolePreferences | None = None) ->
         f"Exclude roles: {', '.join(excluded) or 'none specified'}\n"
         f"Avoid when required: {', '.join(avoid_tech) or 'none specified'}\n"
         f"Learning targets (do not claim as current skills): {', '.join(learning) or 'none specified'}\n"
-        "Location: India only (any Indian city). Reject jobs that are not based in India.\n"
+        + ("Location: India only (any Indian city). Reject jobs that are not based in India.\n"
+           if india_only else "")
     )
 
 
 def _chat_json(system: str, user: str) -> dict:
+    # Reasoning models such as GPT-6.2 Sol reject custom sampling settings.
     r = client().chat.completions.create(
         model=openai_model(),
         response_format={"type": "json_object"},
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        temperature=0.2,
     )
     return json.loads(r.choices[0].message.content or "{}")
 
@@ -71,6 +72,8 @@ def score_job(
     location: str,
     description: str,
     preferences: RolePreferences | None = None,
+    *,
+    india_only: bool = True,
 ) -> tuple[int, str]:
     out = _chat_json(
         GROUNDING + ' Return JSON: {"score": 0-100 fit, "reason": one short sentence}. '
@@ -78,7 +81,7 @@ def score_job(
         "that require avoided technologies. Treat learning targets as a positive only when the job "
         "is still suitable for someone learning them; never claim the candidate already knows them. "
         "Also penalize seniority, location and hard-skill mismatches.",
-        f"CANDIDATE:\n{_profile_text(p)}{_preferences_text(p, preferences)}\n"
+        f"CANDIDATE:\n{_profile_text(p)}{_preferences_text(p, preferences, india_only)}\n"
         f"\nJOB: {title} at {company} ({location})\n{description[:6000]}",
     )
     return int(out.get("score", 0)), str(out.get("reason", ""))

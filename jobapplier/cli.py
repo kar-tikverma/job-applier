@@ -47,6 +47,7 @@ def score() -> None:
                 row["location"],
                 row["description"],
                 cfg.role_preferences,
+                india_only=cfg.filters.india_only,
             )
         except SystemExit:
             raise

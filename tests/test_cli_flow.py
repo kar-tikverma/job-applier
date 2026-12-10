@@ -1,4 +1,6 @@
 """Pipeline test: discover -> score -> queue -> apply, with the network/LLM/browser stubbed."""
+from unittest.mock import MagicMock
+
 import pytest
 from typer.testing import CliRunner
 
@@ -20,7 +22,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "load_config", lambda: cfg)
     monkeypatch.setattr(cli, "load_profile", lambda: Profile(first_name="A", last_name="B", email="a@b.c"))
     scores = {"good1": 90, "good2": 85, "good3": 80, "weak": 40}
-    monkeypatch.setattr(llm, "score_job", lambda p, title, c, loc, d, prefs=None: (scores[title], "r"))
+    monkeypatch.setattr(llm, "score_job", lambda p, title, c, loc, d, prefs=None, *, india_only=True: (scores[title], "r"))
     assert not hasattr(llm, "cover_letter")  # cover letters are never generated
 
 
@@ -100,7 +102,7 @@ def test_scoring_api_error_keeps_job_for_retry(monkeypatch):
     monkeypatch.setattr(sources, "discover", lambda cfg: ([mk("1", "acme", "good1"), mk("2", "acme", "good2")], []))
     runner.invoke(cli.app, ["discover"])
 
-    def flaky(p, title, c, loc, d, prefs=None):
+    def flaky(p, title, c, loc, d, prefs=None, *, india_only=True):
         if title == "good1":
             raise RuntimeError("rate limited")
         return 90, "ok"
@@ -110,3 +112,27 @@ def test_scoring_api_error_keeps_job_for_retry(monkeypatch):
     assert r.exit_code == 0
     assert [x["title"] for x in db.fetch("queued")] == ["good2"]
     assert [x["title"] for x in db.fetch("new")] == ["good1"]   # retried next run
+
+
+def test_apply_continues_after_failed_form(monkeypatch, caplog):
+    jobs = [mk("1", "acme", "good1"), mk("2", "beta", "good2")]
+    db.insert_new(jobs)
+    assert runner.invoke(cli.app, ["score"]).exit_code == 0
+
+    playwright = MagicMock()
+    browser = playwright.__enter__.return_value.chromium.launch.return_value
+    first_page, second_page = MagicMock(), MagicMock()
+    browser.new_context.return_value.new_page.side_effect = [first_page, second_page]
+    monkeypatch.setattr(applier, "sync_playwright", lambda: playwright)
+    fill = MagicMock(side_effect=[RuntimeError("navigation failed"), applier.Result()])
+    monkeypatch.setattr(applier, "fill_application", fill)
+
+    result = runner.invoke(cli.app, ["apply"], input="y\n")
+
+    assert result.exit_code == 0, result.output
+    assert "Could not prepare acme - good1 (navigation failed)" in caplog.text
+    assert [row["title"] for row in db.fetch("queued")] == ["good1"]
+    assert [row["title"] for row in db.fetch("applied")] == ["good2"]
+    first_page.close.assert_called_once()
+    second_page.close.assert_called_once()
+    browser.close.assert_called_once()

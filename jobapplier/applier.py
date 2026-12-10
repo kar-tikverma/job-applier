@@ -6,6 +6,7 @@ in profile.demographics (never by the LLM); unset ones are left for you.
 """
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass, field
 
@@ -13,6 +14,8 @@ from playwright.sync_api import Page, sync_playwright
 
 from . import demographics, llm
 from .config import Profile
+
+logger = logging.getLogger(__name__)
 
 SENSITIVE = re.compile(
     r"gender|race|ethnic|veteran|disabilit|pronoun|hispanic|latino|sexual|orientation|transgender|"
@@ -325,8 +328,17 @@ def run_session(jobs: list[dict], p: Profile, confirm) -> None:
         try:
             for job in jobs:
                 page = ctx.new_page()
-                result = fill_application(page, job["ats"], job, p)
-                confirm(job, result)
-                page.close()
+                try:
+                    try:
+                        result = fill_application(page, job["ats"], job, p)
+                    except Exception as exc:
+                        logger.warning(
+                            "Could not prepare %s - %s (%s). Left queued for retry.",
+                            job["company"], job["title"], exc,
+                        )
+                        continue
+                    confirm(job, result)
+                finally:
+                    page.close()
         finally:
             browser.close()
